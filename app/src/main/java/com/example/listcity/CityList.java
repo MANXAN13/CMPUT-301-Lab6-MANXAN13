@@ -1,7 +1,8 @@
 package com.example.listcity;
 
+import android.util.Log;
+
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
@@ -49,10 +50,34 @@ public class CityList {
 
 
     /***
-     * Determines if a city is within the list's content.
+     * Returns true if a city is successfully deleted, otherwise throws an IllegalArgumentException
      * @return True if a city is within the list, False otherwise.
+     */
+    public boolean delete (City city){
+        if (cities.contains(city)){
+            cities.remove(city);
+            return true;
+        }
+        else{
+            throw new IllegalArgumentException();
+        }
+    }
+
+    /**
+     * Returns True if the city is in the list, False otherwise.
+     * @param city
+     * @return Boolean value for if the item exists in the list.
      */
     public boolean hasCity(City city){
         return cities.contains(city);
+    }
+
+    /**
+     * Returns the integer count of the elements in the list.
+     *
+     * @return Number of elements in the list as int
+     */
+    public int countCities(){
+        return cities.size();
     }
 }

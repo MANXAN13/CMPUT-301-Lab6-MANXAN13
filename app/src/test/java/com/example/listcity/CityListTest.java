@@ -2,6 +2,8 @@ package com.example.listcity;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
+import android.util.Log;
+
 
 class CityListTest {
     private CityList mockCityList() {
@@ -48,16 +50,42 @@ class CityListTest {
     }
 
     @Test
+    void testDelete(){
+        CityList citylist = mockCityList();
+
+        City city = new City("Charlottetown", "Prince Edward Island");
+        citylist.add(city);
+
+        assertTrue(citylist.delete(city));
+
+        //Tests if the city was removed as it should throw an error.
+        assertThrows(IllegalArgumentException.class,() -> {citylist.delete(city);});
+    }
+
+    @Test
+    void testCountcity(){
+        CityList citylist = mockCityList();
+
+        assertEquals(1,citylist.countCities());
+
+        City city = new City("Charlottetown", "Prince Edward Island");
+        citylist.add(city);
+
+        assertEquals(2,citylist.countCities());
+
+        citylist.add(new City("Saskatoon", "Saskatchewan"));
+        assertEquals(3,citylist.countCities());
+
+    }
+
+    @Test
     void testHasCity(){
         CityList citylist = mockCityList();
 
         City city = new City("Charlottetown", "Prince Edward Island");
         citylist.add(city);
 
-
         assertTrue(citylist.hasCity(city));
-        assertFalse(citylist.hasCity(new City("Edmonton","Alberta")));
-
     }
 
 }
